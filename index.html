@@ -81,27 +81,33 @@
       <div class="flex flex-col md:flex-row justify-between md:items-end gap-6">
         <div>
           <span class="inline-block px-3 py-1 bg-brand-dark text-white text-xs font-semibold uppercase tracking-widest rounded-full mb-3">
-            Entregables Audiovisuales
+            Entregables & Planeación Audiovisual
           </span>
           <h1 class="text-3xl sm:text-5xl font-serif font-normal tracking-tight text-brand-dark">
             Repositorio de <span class="italic font-normal">Reels</span>
           </h1>
           <p class="mt-3 text-brand-muted text-sm sm:text-base max-w-xl leading-relaxed">
-            Material audiovisual finalizado y organizado por mes de entrega. Explora, previsualiza y descarga los videos con sus copies y hashtags optimizados.
+            Material audiovisual finalizado y planeación mensual organizada. Explora, previsualiza y descarga los videos entregados o consulta la parrilla en desarrollo.
           </p>
         </div>
         <div class="flex flex-col items-center md:items-end gap-2 self-center md:self-end">
           <div class="flex items-center gap-3 text-xs font-medium text-brand-muted bg-stone-200/60 px-4 py-2 rounded-2xl">
             <i data-lucide="film" class="w-4 h-4 text-brand-accent"></i>
-            <span>16 Videos Totales (8 Oct • 8 Nov)</span>
+            <span>16 Entregados (8 Oct • 8 Nov) + 12 Planeados (Dic)</span>
           </div>
           <!-- Navegación rápida por mes -->
-          <div class="flex gap-2 mt-1">
-            <a href="#noviembre" class="text-[11px] font-semibold bg-brand-accent text-white px-3 py-1.5 rounded-full hover:bg-brand-accentHover transition-colors">
-              Ir a Noviembre ↓
+          <div class="flex flex-wrap justify-center md:justify-end gap-2 mt-1">
+            <a href="#acuerdos-y-pagos" class="text-[11px] font-semibold bg-brand-card text-brand-dark border border-black/10 px-3 py-1.5 rounded-full hover:bg-stone-200 transition-colors">
+              Acuerdos y pagos
+            </a>
+            <a href="#diciembre" class="text-[11px] font-semibold bg-brand-accent text-white px-3 py-1.5 rounded-full hover:bg-brand-accentHover transition-colors">
+              Planeación Dic ↓
+            </a>
+            <a href="#noviembre" class="text-[11px] font-semibold bg-brand-dark text-white px-3 py-1.5 rounded-full hover:bg-stone-800 transition-colors">
+              Noviembre
             </a>
             <a href="#octubre" class="text-[11px] font-semibold bg-brand-card text-brand-dark border border-black/10 px-3 py-1.5 rounded-full hover:bg-stone-200 transition-colors">
-              Ver Octubre
+              Octubre
             </a>
           </div>
         </div>
@@ -110,17 +116,344 @@
   </header>
 
   <!-- Contenedor Principal de la Galería -->
-  <main class="max-w-4xl mx-auto px-4 space-y-14">
+  <main class="max-w-4xl mx-auto px-4 space-y-12">
 
     <!-- ========================================================= -->
-    <!-- SECCIÓN: REELS NOVIEMBRE                                  -->
+    <!-- ZONA: ACUERDOS Y PAGOS (COMPACTA)                         -->
     <!-- ========================================================= -->
-    <section id="noviembre" class="space-y-8 scroll-mt-6">
+    <section id="acuerdos-y-pagos" class="scroll-mt-6">
+      <div class="bg-brand-card rounded-3xl px-5 py-4 sm:px-7 sm:py-5 border border-white/60 shadow-md shadow-black/5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-black/10 pb-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="text-[10px] font-bold uppercase tracking-widest bg-brand-dark text-white px-2.5 py-0.5 rounded-full">Acuerdos y pagos</span>
+            <span class="text-xs text-brand-muted hidden sm:inline">Control mensual de honorarios</span>
+          </div>
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-brand-dark bg-brand-tag px-3 py-1 rounded-full">
+            <i data-lucide="calendar-check" class="w-3.5 h-3.5 text-brand-accent"></i> Corte día 20
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+          <!-- Acuerdo mensual -->
+          <div class="lg:col-span-5 bg-stone-100/90 border border-stone-200/80 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5">
+            <i data-lucide="handshake" class="w-4 h-4 text-brand-accent shrink-0"></i>
+            <p class="text-xs sm:text-[13px] text-brand-dark leading-snug">
+              Acuerdo de <strong>$5,000</strong> mensuales los días <strong>20</strong> de cada mes para cubrir el mes que corre.
+            </p>
+          </div>
+
+          <!-- Pagos Oct / Nov / Dic -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="bg-stone-100/80 border border-emerald-700/20 rounded-2xl px-3 py-2 flex items-center justify-between sm:flex-col sm:items-start sm:justify-center gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Octubre</span>
+              <span class="text-xs font-bold text-emerald-800 inline-flex items-center gap-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Recibido
+              </span>
+            </div>
+
+            <div class="bg-stone-100/80 border border-red-700/20 rounded-2xl px-3 py-2 flex items-center justify-between sm:flex-col sm:items-start sm:justify-center gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Noviembre</span>
+              <span class="text-xs font-bold text-red-800 inline-flex items-center gap-1">
+                <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i> Vencido
+              </span>
+            </div>
+
+            <div class="bg-stone-100/80 border border-amber-700/20 rounded-2xl px-3 py-2 flex items-center justify-between sm:flex-col sm:items-start sm:justify-center gap-1">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Diciembre</span>
+              <span class="text-xs font-bold text-amber-900 inline-flex items-center gap-1">
+                <i data-lucide="clock" class="w-3.5 h-3.5"></i> Programado (dic 20)
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN: PLANEACIÓN DICIEMBRE (EN DESARROLLO - 12 ITEMS)  -->
+    <!-- ========================================================= -->
+    <section id="diciembre" class="space-y-8 scroll-mt-6">
+
+      <!-- Encabezado de Sección Diciembre -->
+      <div class="bg-brand-dark text-white rounded-[2rem] p-6 sm:px-8 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md border border-brand-accent/30">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-brand-accent block mb-1">Planeación Mensual</span>
+          <h2 class="text-2xl sm:text-3xl font-serif font-normal">Contenidos Diciembre</h2>
+        </div>
+        <div class="flex items-center gap-2 text-xs text-amber-200 bg-white/10 px-4 py-2 rounded-xl self-start sm:self-center">
+          <i data-lucide="calendar-clock" class="w-4 h-4 text-brand-accent"></i>
+          <span>12 Piezas en Desarrollo (01 al 12)</span>
+        </div>
+      </div>
+
+      <!-- Grid de Tarjetas de Planeación de Diciembre -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- DIC - ITEM 01 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 01</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Relato en 1.ª persona (POV)</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Emergencias y coordinación con Pochutla</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-1" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Así es como llegué al consultorio de Mazunte después de que una ola me revolcara...”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guardar el contacto de urgencias y ubicar el consultorio en el centro.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('01', 'Relato en 1.ª persona (POV)', 'Emergencias y coordinación con Pochutla', '“Así es como llegué al consultorio de Mazunte después de que una ola me revolcara...”', 'Guardar el contacto de urgencias y ubicar el consultorio en el centro.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 02 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 02</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Guía práctica para guardar</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Acceso rápido a médico en Mazunte</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-2" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Si tienes necesidad de un médico en Mazunte, te recomiendo que guardes este reel.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guardar el video y tener a la mano horarios y referencia junto a la Agencia Municipal.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('02', 'Guía práctica para guardar', 'Acceso rápido a médico en Mazunte', '“Si tienes necesidad de un médico en Mazunte, te recomiendo que guardes este reel.”', 'Guardar el video y tener a la mano horarios y referencia junto a la Agencia Municipal.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 03 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 03</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Escena cotidiana / Viajero</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Reembolsos y seguros médicos / de viaje</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-3" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Lo que nadie revisa antes de ir al médico de vacaciones hasta que pide factura o reembolso...”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Preguntar por documentación y honorarios transparentes para trámites de seguro.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('03', 'Escena cotidiana / Viajero', 'Reembolsos y seguros médicos / de viaje', '“Lo que nadie revisa antes de ir al médico de vacaciones hasta que pide factura o reembolso...”', 'Preguntar por documentación y honorarios transparentes para trámites de seguro.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 04 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 04</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Resolución sin salir de casa</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Visitas a domicilio y equipo portátil</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-4" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cuando moverse o bajar hasta el centro no es opción, así funciona la atención a domicilio.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Escribir por WhatsApp para evaluar visita domiciliaria según el caso.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('04', 'Resolución sin salir de casa', 'Visitas a domicilio y equipo portátil', '“Cuando moverse o bajar hasta el centro no es opción, así funciona la atención a domicilio.”', 'Escribir por WhatsApp para evaluar visita domiciliaria según el caso.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 05 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 05</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Checklist / Desmitificación</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Laboratorio, análisis y pruebas en Mazunte</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-5" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Creía que para análisis de sangre o ciertas pruebas había que ir hasta Pochutla...”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Consultar disponibilidad de toma de muestras y estudios sin traslados innecesarios.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('05', 'Checklist / Desmitificación', 'Laboratorio, análisis y pruebas en Mazunte', '“Creía que para análisis de sangre o ciertas pruebas había que ir hasta Pochutla...”', 'Consultar disponibilidad de toma de muestras y estudios sin traslados innecesarios.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 06 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 06</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Acompañamiento / Calidez</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Trato humano y seguimiento real</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-6" class="text-sm italic text-brand-dark font-medium leading-relaxed">“No es solo una receta rápida: así se siente un seguimiento médico de verdad.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Agendar o pasar a consulta con acompañamiento cercano.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('06', 'Acompañamiento / Calidez', 'Trato humano y seguimiento real', '“No es solo una receta rápida: así se siente un seguimiento médico de verdad.”', 'Agendar o pasar a consulta con acompañamiento cercano.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 07 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 07</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Dato útil / Tránsito local</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Ubicación y qué servicios hay en el centro</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-7" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Si ubicas las letras de Mazunte y vas rumbo a las canchas / Pancha Tantra, esto tienes cerca.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Ubicar el punto exacto y revisar qué estudios o consultas requieren cita.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('07', 'Dato útil / Tránsito local', 'Ubicación y qué servicios hay en el centro', '“Si ubicas las letras de Mazunte y vas rumbo a las canchas / Pancha Tantra, esto tienes cerca.”', 'Ubicar el punto exacto y revisar qué estudios o consultas requieren cita.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 08 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 08</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Salud preventiva / Embarazo</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Detección y control prenatal accesible</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-8" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Primeros pasos si sospechas un embarazo o buscas control prenatal aquí en la costa.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Acercarse para pruebas y seguimiento con precios claros.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('08', 'Salud preventiva / Embarazo', 'Detección y control prenatal accesible', '“Primeros pasos si sospechas un embarazo o buscas control prenatal aquí en la costa.”', 'Acercarse para pruebas y seguimiento con precios claros.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 09 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 09</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Confidencialidad / Espacio seguro</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Salud sexual y reproductiva con discreción</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-9" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Buscar orientación médica sin juicios ni rodeos: lo que importa al elegir dónde atenderte.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Enviar mensaje directo para orientación confidencial.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('09', 'Confidencialidad / Espacio seguro', 'Salud sexual y reproductiva con discreción', '“Buscar orientación médica sin juicios ni rodeos: lo que importa al elegir dónde atenderte.”', 'Enviar mensaje directo para orientación confidencial.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 10 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 10</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Economía real / Comunidad</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Alternativas accesibles y genéricos/patente</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-10" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cuidar tu salud en temporada baja o cuando el presupuesto aprieta también importa.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Consultar opciones accesibles y alternativas de tratamiento.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('10', 'Economía real / Comunidad', 'Alternativas accesibles y genéricos/patente', '“Cuidar tu salud en temporada baja o cuando el presupuesto aprieta también importa.”', 'Consultar opciones accesibles y alternativas de tratamiento.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 11 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 11</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Especialidades en la costa</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Enlace con CAVELI Pochutla y especialistas</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-11" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cómo funciona tener respaldo de clínica y especialistas cerca sin perder el trato local.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Preguntar por fechas de especialidad o enlace con Pochutla.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('11', 'Especialidades en la costa', 'Enlace con CAVELI Pochutla y especialistas', '“Cómo funciona tener respaldo de clínica y especialistas cerca sin perder el trato local.”', 'Preguntar por fechas de especialidad o enlace con Pochutla.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+        <!-- DIC - ITEM 12 -->
+        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 12</span>
+              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Cierre de confianza / Resumen</span>
+            </div>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Por qué tener un médico de referencia en Mazunte</h3>
+            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+              <p id="dic-hook-12" class="text-sm italic text-brand-dark font-medium leading-relaxed">“El mejor momento para ubicar un buen médico en Mazunte no es cuando ya te sientes mal.”</p>
+            </div>
+            <div class="text-xs text-brand-muted leading-relaxed">
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guardar el post y compartirlo con quien viaje o viva en la zona.
+            </div>
+          </div>
+          <button onclick="copyPlanItem('12', 'Cierre de confianza / Resumen', 'Por qué tener un médico de referencia en Mazunte', '“El mejor momento para ubicar un buen médico en Mazunte no es cuando ya te sientes mal.”', 'Guardar el post y compartirlo con quien viaje o viva en la zona.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          </button>
+        </article>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN: REELS NOVIEMBRE (ENTREGADOS - 8 REELS)           -->
+    <!-- ========================================================= -->
+    <section id="noviembre" class="space-y-8 pt-6 border-t border-black/10 scroll-mt-6">
       
       <!-- Encabezado de Sección Noviembre -->
       <div class="bg-brand-dark text-white rounded-[2rem] p-6 sm:px-8 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-md">
         <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-brand-accent block mb-1">Nueva Entrega</span>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-brand-accent block mb-1">Entrega Completada</span>
           <h2 class="text-2xl sm:text-3xl font-serif font-normal">Reels Noviembre</h2>
         </div>
         <div class="flex items-center gap-2 text-xs text-stone-300 bg-white/10 px-4 py-2 rounded-xl self-start sm:self-center">
@@ -1226,7 +1559,7 @@
 
   <!-- Footer -->
   <footer class="max-w-4xl mx-auto px-4 mt-12 text-center text-xs text-brand-muted">
-    <p>Repositorio de entrega de contenido audiovisual • CAVELI Mazunte. Diseñado para descarga e implementación inmediata.</p>
+    <p>Repositorio de entrega y planeación audiovisual • CAVELI Mazunte. Diseñado para consulta, descarga e implementación inmediata.</p>
   </footer>
 
   <!-- Scripts para interactividad y modales -->
@@ -1275,6 +1608,24 @@
         lucide.createIcons();
         setTimeout(() => {
           buttonElement.innerHTML = originalHTML;
+          lucide.createIcons();
+        }, 2000);
+      });
+    }
+
+    // Función para copiar ficha de planeación de diciembre
+    function copyPlanItem(num, angle, topic, hook, cta, buttonElement) {
+      const formatted = `Diciembre #${num} — ${topic}\nÁngulo / Formato: ${angle}\nGancho: ${hook}\nCTA: ${cta}`;
+      navigator.clipboard.writeText(formatted).then(() => {
+        const originalHTML = buttonElement.innerHTML;
+        buttonElement.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> <span>¡Ficha copiada!</span>`;
+        buttonElement.classList.remove('bg-brand-dark', 'hover:bg-stone-800');
+        buttonElement.classList.add('bg-emerald-800');
+        lucide.createIcons();
+        setTimeout(() => {
+          buttonElement.innerHTML = originalHTML;
+          buttonElement.classList.remove('bg-emerald-800');
+          buttonElement.classList.add('bg-brand-dark', 'hover:bg-stone-800');
           lucide.createIcons();
         }, 2000);
       });
