@@ -75,6 +75,37 @@
     </div>
   </div>
 
+  <!-- Modal de Guión de Diciembre -->
+  <div id="scriptModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
+    <div class="relative w-full max-w-2xl bg-brand-card rounded-[2rem] overflow-hidden shadow-2xl border border-white/70 flex flex-col max-h-[90vh]">
+      <!-- Header Modal -->
+      <div class="flex justify-between items-start gap-4 px-6 py-5 border-b border-black/10 bg-stone-100/90">
+        <div>
+          <span id="scriptBadge" class="text-[11px] font-bold uppercase tracking-widest text-brand-accent block mb-1">Diciembre • Reel 01</span>
+          <h3 id="scriptTitle" class="text-xl sm:text-2xl font-serif font-bold text-brand-dark leading-snug">Título del Guión</h3>
+        </div>
+        <button onclick="closeScriptModal()" class="text-brand-muted hover:text-brand-dark p-1.5 rounded-full hover:bg-black/5 transition-colors shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Contenido del Guión -->
+      <div id="scriptBody" class="p-6 space-y-4 overflow-y-auto text-sm text-brand-dark leading-relaxed">
+        <!-- Se inyecta dinámicamente vía JS -->
+      </div>
+
+      <!-- Footer con acciones rápidas -->
+      <div class="px-6 py-4 border-t border-black/10 bg-stone-100/90 flex flex-col sm:flex-row gap-2.5 justify-end">
+        <button id="copyScriptBtn" type="button" class="bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar guión completo
+        </button>
+        <button id="copyScriptPackBtn" type="button" class="bg-brand-accent hover:bg-brand-accentHover text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+          <i data-lucide="copy-check" class="w-3.5 h-3.5"></i> Copiar Copy + Hashtags
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Header Principal -->
   <header class="max-w-4xl mx-auto px-4 pt-10 pb-6 text-center md:text-left">
     <div class="bg-brand-card/70 backdrop-blur-md rounded-[2.5rem] p-6 sm:p-10 border border-white/50 shadow-sm">
@@ -199,14 +230,14 @@
             <h3 class="text-xl font-serif font-bold text-brand-dark">Emergencias y coordinación con Pochutla</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-1" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Así es como llegué al consultorio de Mazunte después de que una ola me revolcara...”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Así es como llegué al consultorio de Mazunte después de que una ola me revolcara.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guardar el contacto de urgencias y ubicar el consultorio en el centro.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guarda este contacto antes de programar tus aventuras y ubica el consultorio en el centro de Mazunte.
             </div>
           </div>
-          <button onclick="copyPlanItem('01', 'Relato en 1.ª persona (POV)', 'Emergencias y coordinación con Pochutla', '“Así es como llegué al consultorio de Mazunte después de que una ola me revolcara...”', 'Guardar el contacto de urgencias y ubicar el consultorio en el centro.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('01', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -217,17 +248,17 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 02</span>
               <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Guía práctica para guardar</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Acceso rápido a médico en Mazunte</h3>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Guía práctica de consulta en Mazunte</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-2" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Si tienes necesidad de un médico en Mazunte, te recomiendo que guardes este reel.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Si tienes necesidad de un médico en Mazunte, te recomiendo que guardes este reel.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guardar el video y tener a la mano horarios y referencia junto a la Agencia Municipal.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guárdalo ahora mismo y envíaselo a quien venga contigo a la costa.
             </div>
           </div>
-          <button onclick="copyPlanItem('02', 'Guía práctica para guardar', 'Acceso rápido a médico en Mazunte', '“Si tienes necesidad de un médico en Mazunte, te recomiendo que guardes este reel.”', 'Guardar el video y tener a la mano horarios y referencia junto a la Agencia Municipal.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('02', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -238,17 +269,17 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 03</span>
               <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Escena cotidiana / Viajero</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Reembolsos y seguros médicos / de viaje</h3>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Reembolsos y seguros médicos o de viaje</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-3" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Lo que nadie revisa antes de ir al médico de vacaciones hasta que pide factura o reembolso...”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Lo que nadie revisa antes de ir al médico de vacaciones hasta que pide factura o reembolso.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Preguntar por documentación y honorarios transparentes para trámites de seguro.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Escríbenos antes o durante tu consulta si necesitas tramitar reembolso con tu aseguradora.
             </div>
           </div>
-          <button onclick="copyPlanItem('03', 'Escena cotidiana / Viajero', 'Reembolsos y seguros médicos / de viaje', '“Lo que nadie revisa antes de ir al médico de vacaciones hasta que pide factura o reembolso...”', 'Preguntar por documentación y honorarios transparentes para trámites de seguro.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('03', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -262,14 +293,14 @@
             <h3 class="text-xl font-serif font-bold text-brand-dark">Visitas a domicilio y equipo portátil</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-4" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cuando moverse o bajar hasta el centro no es opción, así funciona la atención a domicilio.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cuando moverse o bajar hasta el centro no es opción, así funciona la atención a domicilio.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Escribir por WhatsApp para evaluar visita domiciliaria según el caso.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Contáctanos por mensaje o llamada para revisar si tu caso aplica para visita a domicilio.
             </div>
           </div>
-          <button onclick="copyPlanItem('04', 'Resolución sin salir de casa', 'Visitas a domicilio y equipo portátil', '“Cuando moverse o bajar hasta el centro no es opción, así funciona la atención a domicilio.”', 'Escribir por WhatsApp para evaluar visita domiciliaria según el caso.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('04', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -283,14 +314,14 @@
             <h3 class="text-xl font-serif font-bold text-brand-dark">Laboratorio, análisis y pruebas en Mazunte</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-5" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Creía que para análisis de sangre o ciertas pruebas había que ir hasta Pochutla...”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Creía que para análisis de sangre o ciertas pruebas había que ir hasta Pochutla.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Consultar disponibilidad de toma de muestras y estudios sin traslados innecesarios.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Pregunta por horarios, preparación previa y toma de muestras en el consultorio.
             </div>
           </div>
-          <button onclick="copyPlanItem('05', 'Checklist / Desmitificación', 'Laboratorio, análisis y pruebas en Mazunte', '“Creía que para análisis de sangre o ciertas pruebas había que ir hasta Pochutla...”', 'Consultar disponibilidad de toma de muestras y estudios sin traslados innecesarios.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('05', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -304,14 +335,14 @@
             <h3 class="text-xl font-serif font-bold text-brand-dark">Trato humano y seguimiento real</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-6" class="text-sm italic text-brand-dark font-medium leading-relaxed">“No es solo una receta rápida: así se siente un seguimiento médico de verdad.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“No es solo una receta rápida: así se siente un seguimiento médico de verdad.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Agendar o pasar a consulta con acompañamiento cercano.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Ven a consulta y vive una atención cercana, ética y con seguimiento.
             </div>
           </div>
-          <button onclick="copyPlanItem('06', 'Acompañamiento / Calidez', 'Trato humano y seguimiento real', '“No es solo una receta rápida: así se siente un seguimiento médico de verdad.”', 'Agendar o pasar a consulta con acompañamiento cercano.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('06', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -322,17 +353,17 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 07</span>
               <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Dato útil / Tránsito local</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Ubicación y qué servicios hay en el centro</h3>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Ubicación y servicios en el centro de Mazunte</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-7" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Si ubicas las letras de Mazunte y vas rumbo a las canchas / Pancha Tantra, esto tienes cerca.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Si ubicas las letras de Mazunte y andas por las canchas te voy a decir tres lugares que no debes perderte.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Ubicar el punto exacto y revisar qué estudios o consultas requieren cita.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Ubica el consultorio junto a la agencia y conoce sus servicios en el centro de Mazunte.
             </div>
           </div>
-          <button onclick="copyPlanItem('07', 'Dato útil / Tránsito local', 'Ubicación y qué servicios hay en el centro', '“Si ubicas las letras de Mazunte y vas rumbo a las canchas / Pancha Tantra, esto tienes cerca.”', 'Ubicar el punto exacto y revisar qué estudios o consultas requieren cita.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('07', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -343,17 +374,17 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 08</span>
               <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Salud preventiva / Embarazo</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Detección y control prenatal accesible</h3>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Detección de embarazo y control prenatal</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-8" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Primeros pasos si sospechas un embarazo o buscas control prenatal aquí en la costa.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Primeros pasos si sospechas un embarazo o buscas control prenatal aquí en la costa.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Acercarse para pruebas y seguimiento con precios claros.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Acércate al consultorio o escríbenos para conocer pruebas y estudios disponibles.
             </div>
           </div>
-          <button onclick="copyPlanItem('08', 'Salud preventiva / Embarazo', 'Detección y control prenatal accesible', '“Primeros pasos si sospechas un embarazo o buscas control prenatal aquí en la costa.”', 'Acercarse para pruebas y seguimiento con precios claros.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('08', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -367,14 +398,14 @@
             <h3 class="text-xl font-serif font-bold text-brand-dark">Salud sexual y reproductiva con discreción</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-9" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Buscar orientación médica sin juicios ni rodeos: lo que importa al elegir dónde atenderte.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Buscar orientación médica sin juicios ni rodeos: lo que importa al elegir dónde atenderte.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Enviar mensaje directo para orientación confidencial.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Escríbenos por mensaje directo para recibir orientación confidencial y agendar.
             </div>
           </div>
-          <button onclick="copyPlanItem('09', 'Confidencialidad / Espacio seguro', 'Salud sexual y reproductiva con discreción', '“Buscar orientación médica sin juicios ni rodeos: lo que importa al elegir dónde atenderte.”', 'Enviar mensaje directo para orientación confidencial.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('09', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -385,17 +416,17 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 10</span>
               <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Economía real / Comunidad</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Alternativas accesibles y genéricos/patente</h3>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Alternativas accesibles y apoyo a la comunidad</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-10" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cuidar tu salud en temporada baja o cuando el presupuesto aprieta también importa.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cuidar tu salud cuando el presupuesto aprieta también importa.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Consultar opciones accesibles y alternativas de tratamiento.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Consúltanos con confianza; siempre buscamos alternativas viables para cada paciente.
             </div>
           </div>
-          <button onclick="copyPlanItem('10', 'Economía real / Comunidad', 'Alternativas accesibles y genéricos/patente', '“Cuidar tu salud en temporada baja o cuando el presupuesto aprieta también importa.”', 'Consultar opciones accesibles y alternativas de tratamiento.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('10', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -406,17 +437,17 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 11</span>
               <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Especialidades en la costa</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Enlace con CAVELI Pochutla y especialistas</h3>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Especialidades y respaldo de clínica en la costa</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-11" class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cómo funciona tener respaldo de clínica y especialistas cerca sin perder el trato local.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Cómo funciona tener respaldo de clínica y especialistas cerca sin perder el trato local.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Preguntar por fechas de especialidad o enlace con Pochutla.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Pregunta por próximas fechas de especialistas o estudios coordinados en Mazunte.
             </div>
           </div>
-          <button onclick="copyPlanItem('11', 'Especialidades en la costa', 'Enlace con CAVELI Pochutla y especialistas', '“Cómo funciona tener respaldo de clínica y especialistas cerca sin perder el trato local.”', 'Preguntar por fechas de especialidad o enlace con Pochutla.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('11', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -427,17 +458,17 @@
               <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 12</span>
               <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Cierre de confianza / Resumen</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Por qué tener un médico de referencia en Mazunte</h3>
+            <h3 class="text-xl font-serif font-bold text-brand-dark">Tener un médico de referencia antes de necesitarlo</h3>
             <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
               <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p id="dic-hook-12" class="text-sm italic text-brand-dark font-medium leading-relaxed">“El mejor momento para ubicar un buen médico en Mazunte no es cuando ya te sientes mal.”</p>
+              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“El mejor momento para ubicar un buen médico en Mazunte no es cuando ya te sientes mal.”</p>
             </div>
             <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guardar el post y compartirlo con quien viaje o viva en la zona.
+              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guarda este reel, compártelo y ten nuestro contacto listo en tu teléfono.
             </div>
           </div>
-          <button onclick="copyPlanItem('12', 'Cierre de confianza / Resumen', 'Por qué tener un médico de referencia en Mazunte', '“El mejor momento para ubicar un buen médico en Mazunte no es cuando ya te sientes mal.”', 'Guardar el post y compartirlo con quien viaje o viva en la zona.', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar ficha de planeación
+          <button onclick="openScriptModal('12', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
           </button>
         </article>
 
@@ -1567,6 +1598,118 @@
     // Inicializar Iconos Lucide
     lucide.createIcons();
 
+    // Datos completos de guiones de Diciembre
+    const decemberScripts = {
+      '01': {
+        badge: 'Diciembre • Reel 01',
+        title: 'Emergencias y coordinación con Pochutla',
+        hook: 'Así es como llegué al consultorio de Mazunte después de que una ola me revolcara.',
+        development: 'En las vacaciones las emergencias pasan sin avisar y cada minuto importa. En CAVELI Mazunte nos atienden de inmediato y, cuando el caso lo requiere —como una lesión grave o una cirugía—, se coordina el traslado y atención en CAVELI Pochutla con un equipo preparado.',
+        cta: 'Guarda este contacto antes de programar tus aventuras y ubica el consultorio en el centro de Mazunte.',
+        copy: 'En la costa una ola o un descuido te cambian el plan en segundos. En CAVELI Mazunte estamos listos para urgencias y, cuando se necesita una solución mayor o ci, contamos con coordinación directa con CAVELI Pochutla.',
+        hashtags: '#CAVELIMazunte #EmergenciasMedicas #CAVELIPochutla #MazunteOaxaca #SaludEnLaCosta #MedicoMazunte'
+      },
+      '02': {
+        badge: 'Diciembre • Reel 02',
+        title: 'Guía práctica de consulta en Mazunte',
+        hook: 'Si tienes necesidad de un médico en Mazunte, te recomiendo que guardes este reel.',
+        development: 'Nadie quiere andar buscando a ciegas cuando está enfermo o de viaje. CAVELI Mazunte está en pleno centro, justo junto a la Agencia Municipal, con atención médica confiable, consultas en horarios establecidos sin necesidad de cita previa y disponibilidad para emergencias o visitas a domicilio.',
+        cta: 'Guárdalo ahora mismo y envíaselo a quien venga contigo a la costa.',
+        copy: 'Ten este dato a la mano antes de necesitarlo. En CAVELI Mazunte te atendemos en el centro, junto a la Agencia Municipal, con trato humano, horarios claros y respaldo médico cuando más importa.',
+        hashtags: '#ConsultorioMazunte #MedicoEnMazunte #CAVELIMazunte #Mazunte #ViajeSeguro #SaludMazunte'
+      },
+      '03': {
+        badge: 'Diciembre • Reel 03',
+        title: 'Reembolsos y seguros médicos o de viaje',
+        hook: 'Lo que nadie revisa antes de ir al médico de vacaciones hasta que pide factura o reembolso.',
+        development: 'Enfermarte o lastimarte fuera de casa ya es pesado; batallar con papeles o cobros inflados lo hace peor. En CAVELI Mazunte manejamos honorarios justos y transparentes, y te entregamos documentación médica clara para que puedas tramitar tu reembolso con tu seguro de gastos médicos o de viaje sin enredos.',
+        cta: 'Escríbenos antes o durante tu consulta si necesitas tramitar reembolso con tu aseguradora.',
+        copy: 'Si viajas o cuentas con seguro de gastos médicos o de viaje, en CAVELI Mazunte te orientamos con honorarios transparentes y la documentación médica en regla para facilitar tu reembolso.',
+        hashtags: '#ReembolsoMedico #SeguroDeViaje #SegurosMedicos #CAVELIMazunte #VacacionesSeguras #MazunteOaxaca'
+      },
+      '04': {
+        badge: 'Diciembre • Reel 04',
+        title: 'Visitas a domicilio y equipo portátil',
+        hook: 'Cuando moverse o bajar hasta el centro no es opción, así funciona la atención a domicilio.',
+        development: 'Hay días en los que la fiebre, el dolor, la movilidad limitada o la distancia hacen difícil salir de casa o del alojamiento. En CAVELI Mazunte realizamos visitas a domicilio y llevamos equipo médico portátil cuando el caso lo requiere para valorarte con calma y precisión sin exponerte a traslados innecesarios.',
+        cta: 'Contáctanos por mensaje o llamada para revisar si tu caso aplica para visita a domicilio.',
+        copy: 'Si no puedes trasladarte al consultorio o estás en una zona de acceso más complicado, en CAVELI Mazunte acudimos a domicilio con equipo médico portátil para darte una valoración oportuna.',
+        hashtags: '#VisitaADomicilio #ConsultaDomiciliaria #EquipoMedicoPortatil #CAVELIMazunte #SaludRural #MedicoMazunte'
+      },
+      '05': {
+        badge: 'Diciembre • Reel 05',
+        title: 'Laboratorio, análisis y pruebas en Mazunte',
+        hook: 'Creía que para análisis de sangre o ciertas pruebas había que ir hasta Pochutla.',
+        development: 'Mucha gente piensa que en un pueblo costero toca viajar lejos para hacerse estudios básicos. En CAVELI Mazunte puedes realizar toma de muestras de laboratorio, análisis de sangre, pruebas de embarazo y pruebas rápidas directamente aquí, ahorrándote tiempo y traslados hasta Pochutla.',
+        cta: 'Pregunta por horarios, preparación previa y toma de muestras en el consultorio.',
+        copy: 'Resuelve tus estudios sin salir de Mazunte. En nuestro consultorio contamos con toma de muestras de laboratorio, análisis clínicos y pruebas rápidas para que tengas respuestas más cerca y sin traslados largos.',
+        hashtags: '#LaboratorioMazunte #AnalisisClinicos #PruebasDeEmbarazo #CAVELIMazunte #SaludMazunte #ConsultorioMedico'
+      },
+      '06': {
+        badge: 'Diciembre • Reel 06',
+        title: 'Trato humano y seguimiento real',
+        hook: 'No es solo una receta rápida: así se siente un seguimiento médico de verdad.',
+        development: 'A veces sales de una consulta con más dudas que respuestas y nadie vuelve a preguntar cómo evolucionaste. En CAVELI Mazunte apostamos por escucharte con paciencia, explicarte con claridad qué pasa y dar seguimiento puntual a tu recuperación para que sientas respaldo real en todo el proceso.',
+        cta: 'Ven a consulta y vive una atención cercana, ética y con seguimiento.',
+        copy: 'Tu salud merece escucha real, explicaciones claras y seguimiento hasta que te sientas bien. Así trabajamos día a día en CAVELI Mazunte.',
+        hashtags: '#ConfianzaMedica #SeguimientoMedico #SaludConCalidez #CAVELIMazunte #MedicoDeConfianza #Mazunte'
+      },
+      '07': {
+        badge: 'Diciembre • Reel 07',
+        title: 'Ubicación y servicios en el centro de Mazunte',
+        hook: 'Si ubicas las letras de Mazunte y andas por las canchas te voy a decir tres lugares que no debes perderte.',
+        development: '1. Davan. Es una cafetería con aire acondicionado en la que puedes hacer coworking. Excelente para una junta inesperada.\n2. A la Mexicana. Es un comedor casi secreto que visitamos todos los chilangos que extrañamos el sabor de casa. Aquí encuentras enchiladas, gorditas, sopes y hasta tepache con sabor a cdmx.\n3. El comedor Doña Mari. No dejes de probar su mole y sus guisos con precios locales.',
+        cta: 'Muy cerca de ahí junto a la agencia encontrarás un consultorio con varios servicios en un mismo punto: consulta general, urgencias, e incluso un médico que puede ir a tu hospedaje en casos especiales. En Mazunte, sabiendo buscar, puedes encontrar de todo.',
+        copy: 'En el corazón de Mazunte, cerca de las letras, las canchas y frente a Pancha Tantra, tienes atención médica integral, estudios programados y enlace con especialistas en CAVELI Pochutla.',
+        hashtags: '#ServiciosMedicosMazunte #PuebloMagicoMazunte #CAVELIMazunte #RayosXElectrocardiograma #LaboratorioMazunte #MazunteOaxaca'
+      },
+      '08': {
+        badge: 'Diciembre • Reel 08',
+        title: 'Detección de embarazo y control prenatal',
+        hook: 'Primeros pasos si sospechas un embarazo o buscas control prenatal aquí en la costa.',
+        development: 'Cuando hay duda de embarazo o comienza una etapa prenatal, lo que más necesitas es claridad, rapidez y precios justos. En CAVELI Mazunte puedes hacerte pruebas y estudios relacionados con la detección y el seguimiento del embarazo de forma práctica, con resultados ágiles y tarifas equiparables a las de Pochutla.',
+        cta: 'Acércate al consultorio o escríbenos para conocer pruebas y estudios disponibles.',
+        copy: 'Para detección de embarazo y control prenatal en Mazunte, te ofrecemos toma de muestras práctica, resultados oportunos y costos accesibles alineados con CAVELI Pochutla.',
+        hashtags: '#DeteccionDeEmbarazo #ControlPrenatal #SaludPrenatal #CAVELIMazunte #CAVELIPochutla #Mazunte'
+      },
+      '09': {
+        badge: 'Diciembre • Reel 09',
+        title: 'Salud sexual y reproductiva con discreción',
+        hook: 'Buscar orientación médica sin juicios ni rodeos: lo que importa al elegir dónde atenderte.',
+        development: 'La salud sexual y reproductiva requiere información clara, profesionalismo y un trato respetuoso donde te sientas segura o seguro. En CAVELI Mazunte brindamos asesoría y atención médica con ética y discreción absoluta, cuidando tu privacidad en cada consulta.',
+        cta: 'Escríbenos por mensaje directo para recibir orientación confidencial y agendar.',
+        copy: 'En CAVELI Mazunte encuentras orientación y atención en salud sexual y reproductiva con trato profesional, respeto y absoluta confidencialidad.',
+        hashtags: '#SaludSexualYReproductiva #DerechosReproductivos #EducacionSexual #CAVELIMazunte #EspacioSeguro #Mazunte'
+      },
+      '10': {
+        badge: 'Diciembre • Reel 10',
+        title: 'Alternativas accesibles y apoyo a la comunidad',
+        hook: 'Cuidar tu salud cuando el presupuesto aprieta también importa.',
+        development: 'Vivir en comunidad significa entender los momentos en que la economía está apretada sin dejar de atender lo importante. En CAVELI Mazunte buscamos ofrecer honorarios razonables y orientarte sobre opciones de tratamiento accesibles, incluyendo alternativas genéricas o de patente según corresponda, para que no pospongas tu salud.',
+        cta: 'Consúltanos con confianza; siempre buscamos alternativas viables para cada paciente.',
+        copy: 'No pospongas tu salud por falta de orientación. En CAVELI Mazunte trabajamos con precios justos y opciones accesibles para acompañar a nuestra comunidad en todo momento.',
+        hashtags: '#SaludAccesible #ComunidadMazunte #CAVELIMazunte #MedicamentosGenericos #MedicoMazunte #CostaDeOaxaca'
+      },
+      '11': {
+        badge: 'Diciembre • Reel 11',
+        title: 'Especialidades y respaldo de clínica en la costa',
+        hook: 'Cómo funciona tener respaldo de clínica y especialistas cerca sin perder el trato local.',
+        development: 'La confianza de años en CAVELI Pochutla ahora acerca más recursos a Mazunte. Aquí tienes la cercanía del consultorio local y el respaldo de especialistas itinerantes y estudios coordinados con Pochutla, para que no tengas que armar todo el camino tú solo. En muchos casos podremos traer al especialista hasta nuestro consultorio en Pochutla para que no tengas que esperar y viajar. Llámanos y te ayudamos a coordinar una cita con tu especialista.',
+        cta: 'Pregunta por próximas fechas de especialistas o estudios coordinados en Mazunte.',
+        copy: 'Unimos la cercanía de Mazunte con la experiencia y especialistas de CAVELI Pochutla para darte atención más completa sin perder el trato de confianza.',
+        hashtags: '#EspecialistasEnMazunte #CAVELIPochutla #CAVELIMazunte #SaludComunitaria #AtencionEspecializada #MazunteOaxaca'
+      },
+      '12': {
+        badge: 'Diciembre • Reel 12',
+        title: 'Tener un médico de referencia antes de necesitarlo',
+        hook: 'El mejor momento para ubicar un buen médico en Mazunte no es cuando ya te sientes mal.',
+        development: 'Cuando llega una molestia fuerte, un malestar estomacal, una picadura o una urgencia, improvisar cuesta caro. Tener ubicado a CAVELI Mazunte —su ubicación en el centro, sus servicios de laboratorio y estudios con cita, su atención a domicilio y su enlace con Pochutla— te da tranquilidad antes, durante y después de tu estancia o rutina en la costa.',
+        cta: 'Guarda este reel, compártelo y ten nuestro contacto listo en tu teléfono.',
+        copy: 'Ubica tu consultorio de confianza antes de una emergencia. En CAVELI Mazunte estamos cerca de ti con atención humana, servicios integrales y respaldo en la costa.',
+        hashtags: '#CAVELIMazunte #ConsultorioMazunte #SaludEnLaCosta #MazunteOaxaca #MedicoDeConfianza #ViajaSeguro'
+      }
+    };
+
     // Lógica del Modal de Video
     const modal = document.getElementById('videoModal');
     const modalIframe = document.getElementById('modalIframe');
@@ -1585,17 +1728,103 @@
       document.body.style.overflow = '';
     }
 
-    // Cerrar modal al hacer clic en el fondo oscuro
     modal.addEventListener('click', (e) => {
       if (e.target === modal) {
         closeModal();
       }
     });
 
-    // Cerrar modal con la tecla ESC
+    // Lógica del Modal de Guión
+    const scriptModal = document.getElementById('scriptModal');
+    const scriptBadge = document.getElementById('scriptBadge');
+    const scriptTitle = document.getElementById('scriptTitle');
+    const scriptBody = document.getElementById('scriptBody');
+    const copyScriptBtn = document.getElementById('copyScriptBtn');
+    const copyScriptPackBtn = document.getElementById('copyScriptPackBtn');
+    let activeScriptId = null;
+
+    function openScriptModal(id) {
+      const item = decemberScripts[id];
+      if (!item) return;
+      activeScriptId = id;
+
+      scriptBadge.textContent = item.badge;
+      scriptTitle.textContent = item.title;
+      scriptBody.innerHTML = `
+        <div class="bg-stone-100/90 p-4 rounded-2xl border border-stone-200/80">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-accent block mb-1">Gancho</span>
+          <p class="font-medium text-brand-dark whitespace-pre-line">${item.hook}</p>
+        </div>
+        <div class="bg-stone-100/90 p-4 rounded-2xl border border-stone-200/80">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Desarrollo</span>
+          <p class="text-brand-dark/95 whitespace-pre-line">${item.development}</p>
+        </div>
+        <div class="bg-stone-100/90 p-4 rounded-2xl border border-stone-200/80">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Cierre / CTA</span>
+          <p class="text-brand-dark/95 whitespace-pre-line">${item.cta}</p>
+        </div>
+        <div class="bg-stone-100/90 p-4 rounded-2xl border border-stone-200/80">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Copy sugerido</span>
+          <p class="text-brand-dark/95 whitespace-pre-line">${item.copy}</p>
+        </div>
+        <div class="bg-stone-100/90 p-4 rounded-2xl border border-stone-200/80">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Hashtags</span>
+          <p class="text-xs font-semibold text-brand-accent whitespace-pre-line">${item.hashtags}</p>
+        </div>
+      `;
+
+      scriptModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeScriptModal() {
+      scriptModal.classList.add('hidden');
+      activeScriptId = null;
+      document.body.style.overflow = '';
+    }
+
+    scriptModal.addEventListener('click', (e) => {
+      if (e.target === scriptModal) {
+        closeScriptModal();
+      }
+    });
+
+    copyScriptBtn.addEventListener('click', () => {
+      const item = decemberScripts[activeScriptId];
+      if (!item) return;
+      const fullScript = `${item.badge} — ${item.title}\n\nGancho:\n${item.hook}\n\nDesarrollo:\n${item.development}\n\nCierre / CTA:\n${item.cta}\n\nCopy sugerido:\n${item.copy}\n\nHashtags:\n${item.hashtags}`;
+      navigator.clipboard.writeText(fullScript).then(() => {
+        const original = copyScriptBtn.innerHTML;
+        copyScriptBtn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> <span>¡Guión copiado!</span>`;
+        lucide.createIcons();
+        setTimeout(() => {
+          copyScriptBtn.innerHTML = original;
+          lucide.createIcons();
+        }, 2000);
+      });
+    });
+
+    copyScriptPackBtn.addEventListener('click', () => {
+      const item = decemberScripts[activeScriptId];
+      if (!item) return;
+      const pack = `${item.copy}\n\n${item.hashtags}`;
+      navigator.clipboard.writeText(pack).then(() => {
+        const original = copyScriptPackBtn.innerHTML;
+        copyScriptPackBtn.innerHTML = `<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> <span>¡Copy + Hashtags copiados!</span>`;
+        lucide.createIcons();
+        setTimeout(() => {
+          copyScriptPackBtn.innerHTML = original;
+          lucide.createIcons();
+        }, 2000);
+      });
+    });
+
+    // Cerrar modales con la tecla ESC
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-        closeModal();
+      if (e.key === 'Escape') {
+        if (!modal.classList.contains('hidden')) closeModal();
+        if (!scriptModal.classList.contains('hidden')) closeScriptModal();
       }
     });
 
@@ -1608,24 +1837,6 @@
         lucide.createIcons();
         setTimeout(() => {
           buttonElement.innerHTML = originalHTML;
-          lucide.createIcons();
-        }, 2000);
-      });
-    }
-
-    // Función para copiar ficha de planeación de diciembre
-    function copyPlanItem(num, angle, topic, hook, cta, buttonElement) {
-      const formatted = `Diciembre #${num} — ${topic}\nÁngulo / Formato: ${angle}\nGancho: ${hook}\nCTA: ${cta}`;
-      navigator.clipboard.writeText(formatted).then(() => {
-        const originalHTML = buttonElement.innerHTML;
-        buttonElement.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> <span>¡Ficha copiada!</span>`;
-        buttonElement.classList.remove('bg-brand-dark', 'hover:bg-stone-800');
-        buttonElement.classList.add('bg-emerald-800');
-        lucide.createIcons();
-        setTimeout(() => {
-          buttonElement.innerHTML = originalHTML;
-          buttonElement.classList.remove('bg-emerald-800');
-          buttonElement.classList.add('bg-brand-dark', 'hover:bg-stone-800');
           lucide.createIcons();
         }, 2000);
       });
