@@ -217,29 +217,67 @@
         </div>
       </div>
 
-      <!-- Grid de Tarjetas de Planeación de Diciembre -->
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- DIC - ITEM 01 (CON VIDEO DE YOUTUBE SHORT Y DESCARGA DE DRIVE) -->
+      <article class="bg-brand-card rounded-[2.5rem] p-6 sm:p-8 border border-white/60 shadow-lg shadow-black/5 transition-all duration-300 hover:shadow-xl">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
 
-        <!-- DIC - ITEM 01 -->
-        <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
-          <div class="space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 01</span>
-              <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Relato en 1.ª persona (POV)</span>
+          <!-- Columna Izquierda: Vista previa de video y Drive -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="relative w-full max-w-[260px] aspect-[9/16] rounded-3xl overflow-hidden shadow-md group border border-black/5 bg-stone-200">
+              <img src="https://img.youtube.com/vi/ONNfvAhTtGY/maxresdefault.jpg" alt="Miniatura Diciembre Reel 01" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex flex-col justify-end p-5">
+                <button onclick="openModal('https://www.youtube.com/embed/ONNfvAhTtGY?autoplay=1', 'Diciembre • Reel 01 - Emergencias y coordinación con Pochutla')" class="w-full bg-white/90 hover:bg-white text-brand-dark py-3 px-4 rounded-2xl font-medium text-xs sm:text-sm flex items-center justify-center gap-2 backdrop-blur-sm transition-all shadow-lg active:scale-95">
+                  <i data-lucide="play" class="w-4 h-4 fill-brand-dark"></i> Previsualizar Video
+                </button>
+              </div>
+              <span class="absolute top-4 left-4 bg-brand-dark/85 backdrop-blur-md text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Dic • Reel 01</span>
             </div>
-            <h3 class="text-xl font-serif font-bold text-brand-dark">Emergencias y coordinación con Pochutla</h3>
-            <div class="bg-stone-100/90 p-3.5 rounded-2xl border border-stone-200/70">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
-              <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Así es como llegué al consultorio de Mazunte después de que una ola me revolcara.”</p>
-            </div>
-            <div class="text-xs text-brand-muted leading-relaxed">
-              <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guarda este contacto antes de programar tus aventuras y ubica el consultorio en el centro de Mazunte.
-            </div>
+
+            <!-- Botón de Descarga Google Drive -->
+            <a href="https://drive.google.com/file/d/1FCCVJbfgAFBV9movZawSRvz8Xr5sSJRv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="mt-4 w-full max-w-[260px] bg-brand-accent hover:bg-brand-accentHover text-white font-medium py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all shadow-md active:scale-95">
+              <i data-lucide="download" class="w-4 h-4"></i> Descargar de Drive
+            </a>
           </div>
-          <button onclick="openScriptModal('01', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-2.5 px-4 rounded-xl text-xs flex items-center justify-center gap-2 transition-all active:scale-95">
-            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Ver guión
-          </button>
-        </article>
+
+          <!-- Columna Derecha: Detalles y Guión -->
+          <div class="md:col-span-7 flex flex-col justify-between h-full space-y-6">
+            <div class="space-y-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-brand-accent">Dic • Contenido 01</span>
+                <span class="text-[11px] font-medium text-brand-dark bg-brand-tag px-3 py-0.5 rounded-full">Relato en 1.ª persona (POV)</span>
+              </div>
+              <h3 class="text-2xl font-serif font-bold text-brand-dark">Emergencias y coordinación con Pochutla</h3>
+
+              <div class="bg-stone-100/90 p-4 rounded-2xl border border-stone-200/70">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted block mb-1">Idea de gancho</span>
+                <p class="text-sm italic text-brand-dark font-medium leading-relaxed">“Así es como llegué al consultorio de Mazunte después de que una ola me revolcara.”</p>
+              </div>
+
+              <div class="text-xs text-brand-muted leading-relaxed bg-stone-100/60 p-4 rounded-2xl border border-stone-200/50 space-y-2">
+                <div>
+                  <span class="font-bold text-brand-dark uppercase tracking-wider text-[10px]">CTA sugerido:</span> Guarda este contacto antes de programar tus aventuras y ubica el consultorio en el centro de Mazunte.
+                </div>
+                <div class="pt-1 border-t border-black/5 flex flex-wrap items-center gap-3 text-[11px]">
+                  <a href="https://youtube.com/shorts/ONNfvAhTtGY?si=CLy61FUv7VcVMjSt" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-brand-accent hover:underline">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Ver en YouTube Shorts
+                  </a>
+                  <a href="https://drive.google.com/file/d/1FCCVJbfgAFBV9movZawSRvz8Xr5sSJRv/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-semibold text-brand-dark hover:underline">
+                    <i data-lucide="hard-drive" class="w-3.5 h-3.5"></i> Abrir archivo en Drive
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="openScriptModal('01', this)" class="w-full bg-brand-dark hover:bg-stone-800 text-white font-medium py-3 px-4 rounded-2xl text-xs sm:text-sm flex items-center justify-center gap-2 transition-all active:scale-95 shadow-md">
+              <i data-lucide="file-text" class="w-4 h-4"></i> Ver guión
+            </button>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- Grid de Tarjetas de Planeación de Diciembre (02 al 12) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
         <!-- DIC - ITEM 02 -->
         <article class="bg-brand-card rounded-[2rem] p-6 border border-white/60 shadow-md shadow-black/5 flex flex-col justify-between space-y-4 hover:shadow-lg transition-all">
